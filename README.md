@@ -1,14 +1,5 @@
----
-title: "[IA] Sistemas multiagente en una Telco"
-subtitle: "Arquitecturas, integración, seguridad y aplicaciones"
-author: "Antonio Taboada (@antonio_taboada) · hackingyseguridad.com"
-date: 2026-11-30
-license: GPL-3.0
-lang: es-ES
-tags: [ia, agentes, multiagente, telco, noc, soc, mcp, a2a, ollama, ciberseguridad]
----
 
-# [IA] Sistemas multiagente en una Telco
+### [IA] Sistemas multiagente en una Telco
 
 **Arquitecturas, integración, seguridad y aplicaciones**
 
@@ -16,11 +7,9 @@ La inteligencia artificial está evolucionando desde los asistentes LLM hacia si
 
 La diferencia fundamental: en lugar de un único asistente que responde preguntas, tenemos un **conjunto de agentes especializados** que trabajan coordinados, consultan sistemas corporativos y pueden ejecutar acciones, con **permisos controlados y autorización humana para lo crítico**.
 
-> Estado de protocolos, productos, vulnerabilidades y normativa revisado a 30 de noviembre de 2026. Es un campo que cambia rápido: verifica versiones antes de usarlo.
-
 ---
 
-## Índice
+### Indice
 
 | Nº | Bloque | Contenido |
 |---:|---|---|
@@ -56,7 +45,6 @@ La diferencia fundamental: en lugar de un único asistente que responde pregunta
 | **Agente** | Planifica, llama herramientas y observa resultados | El agente, dentro de límites | Diagnosticar una alarma | Acción errónea o abuso de herramientas |
 | **Multiagente** | Reparte el problema entre especialistas | Orquestador, políticas y personas | Resolver una caída de servicio | Errores en cascada y confianza entre agentes |
 
-Las fronteras comerciales son difusas. Una prueba práctica: **si no elige qué herramienta usar ni reacciona a su resultado, no es un agente**; es un asistente o un flujo automatizado.
 
 ### Capacidades reales frente a expectativas
 
