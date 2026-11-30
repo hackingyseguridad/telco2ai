@@ -37,26 +37,6 @@ La diferencia fundamental: en lugar de un único asistente que responde pregunta
  ───────────────── más autonomía = más valor potencial y más riesgo ─────►
 ```
 
-| Etapa | Qué hace | Quién decide | Ejemplo en una Telco | Riesgo dominante |
-|---|---|---|---|---|
-| **Chatbot** | Sigue árboles de diálogo o intenciones | Reglas | Consulta de factura | Frustración del cliente |
-| **Asistente LLM** | Responde y redacta en lenguaje natural | La persona | Resumir un procedimiento | Alucinación |
-| **Copiloto** | Sugiere dentro de una herramienta de trabajo | La persona | Proponer un comando al técnico | Exceso de confianza |
-| **Agente** | Planifica, llama herramientas y observa resultados | El agente, dentro de límites | Diagnosticar una alarma | Acción errónea o abuso de herramientas |
-| **Multiagente** | Reparte el problema entre especialistas | Orquestador, políticas y personas | Resolver una caída de servicio | Errores en cascada y confianza entre agentes |
-
-
-### Capacidades reales frente a expectativas
-
-| Expectativa | Realidad hoy |
-|---|---|
-| «La red se arregla sola» | Bucle cerrado viable en **casos acotados** y bien instrumentados, no en toda la red |
-| «El agente entiende nuestra red» | Solo conoce lo que le llega por contexto y herramientas: un inventario desactualizado produce diagnósticos erróneos |
-| «Más agentes, mejor resultado» | Más agentes suponen más tokens, latencia, puntos de fallo y superficie de ataque |
-| «El modelo explica por qué decidió» | La explicación generada no es una traza fiable: audita datos, llamadas y decisiones |
-| «Con un buen prompt es seguro» | Un prompt no es un control de seguridad. Los límites se imponen en código, identidad y red |
-| «Sustituye al NOC» | Reduce trabajo repetitivo; la responsabilidad y las decisiones críticas siguen siendo humanas |
-
 ---
 
 ## 2. Anatomía de un agente
