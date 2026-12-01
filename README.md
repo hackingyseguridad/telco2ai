@@ -338,4 +338,4 @@ Un sistema multiagente aporta valor cuando el problema cruza varios dominios y s
 
 ---
 
-**Autor:** Antonio Taboada · [hackingyseguridad.com](http://www.hackingyseguridad.com/)
+**Autor:**  [hackingyseguridad.com](http://www.hackingyseguridad.com/)
