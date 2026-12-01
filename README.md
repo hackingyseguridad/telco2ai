@@ -1,8 +1,8 @@
-# [IA] Sistemas multiagente: arquitecturas, integración, seguridad y aplicaciones en una Telco
+## [IA] Sistemas multiagente: arquitecturas, integración, seguridad y aplicaciones en una Telco
 
 La inteligencia artificial está evolucionando desde los asistentes basados en LLM hacia sistemas capaces de **planificar, tomar decisiones, utilizar herramientas y ejecutar tareas** de forma autónoma. Aquí vemos cómo diseñar, integrar, desplegar y securizar estas arquitecturas dentro de una operadora de telecomunicaciones, **diferenciando las capacidades reales de las expectativas**.
 
-## Índice
+### indice
 
 1. [Evolución de la IA](#1-evolución-de-la-ia)
 2. [Anatomía de un agente](#2-anatomía-de-un-agente)
@@ -18,7 +18,7 @@ La inteligencia artificial está evolucionando desde los asistentes basados en L
 
 ---
 
-## Arquitectura conceptual
+### Arquitectura conceptual
 
 Arquitectura conceptual multiagente aplicada a una operadora de telecomunicaciones.
 
@@ -58,7 +58,7 @@ Sirve para **automatizar la resolución de problemas complejos** mediante la col
 
 ---
 
-## 1. Evolución de la IA
+### 1. Evolución de la IA
 
 | Etapa | Qué hace | Autonomía | Ejemplo en una Telco |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Sirve para **automatizar la resolución de problemas complejos** mediante la col
 | Agente | Persigue un objetivo, planifica y usa herramientas | Media | Diagnosticar una alarma y abrir el ticket |
 | Sistema multiagente | Varios agentes especializados colaboran | Media-alta, acotada | Resolver una caída cruzando red, seguridad e inventario |
 
-## 2. Anatomía de un agente
+### 2. Anatomía de un agente
 
 | Componente | Función | Riesgo principal |
 |---|---|---|
@@ -81,7 +81,7 @@ Sirve para **automatizar la resolución de problemas complejos** mediante la col
 
 Ciclo básico: **percibir → razonar → planificar → actuar → observar → repetir**, siempre con un límite de pasos, tiempo y coste.
 
-## 3. Arquitecturas multiagente
+### 3. Arquitecturas multiagente
 
 | Arquitectura | Funcionamiento | A favor | En contra | Uso típico |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ Ciclo básico: **percibir → razonar → planificar → actuar → observar →
 
 **Recomendación:** empezar con un único agente. Pasar a varios solo si hay dominios, permisos o responsables claramente distintos; y entonces, empezar por una arquitectura centralizada.
 
-## 4. Orquestación de agentes
+### 4. Orquestación de agentes
 
 - **Coordinación:** secuencial, en paralelo, por eventos o como grafo de estados.
 - **Delegación:** cada tarea incluye objetivo, contexto mínimo, formato de salida y plazo.
@@ -106,7 +106,7 @@ Ciclo básico: **percibir → razonar → planificar → actuar → observar →
 | Cambio en red | Reiniciar una interfaz, modificar una ruta | Humana obligatoria |
 | Alto impacto | Cambios masivos o en el núcleo de red | Gestión de cambios completa |
 
-## 5. Protocolos de integración
+### 5. Protocolos de integración
 
 | | API REST | MCP | A2A |
 |---|---|---|---|
@@ -131,7 +131,7 @@ Estado a diciembre de 2026:
 
 > Ninguno de los dos protocolos convierte en confiable a un agente o servidor: autenticación, autorización y validación siguen siendo responsabilidad del despliegue.
 
-## 6. Plataformas y tecnologías
+### 6. Plataformas y tecnologías
 
 | Tecnología | Enfoque | Encaja cuando… |
 |---|---|---|
@@ -140,7 +140,7 @@ Estado a diciembre de 2026:
 | [Microsoft Agent Framework](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/) | SDK para .NET y Python, sucesor de AutoGen y Semantic Kernel | El entorno es Microsoft / Azure |
 | [Ollama](https://ollama.com) | Ejecución local de modelos (no es un orquestador) | Los datos no deben salir de la organización |
 
-## 7. Aplicaciones en una Telco
+### 7. Aplicaciones en una Telco
 
 | Área | Qué pueden hacer los agentes | Métrica |
 |---|---|---|
@@ -151,7 +151,7 @@ Estado a diciembre de 2026:
 | Inventario | Detectar discrepancias entre la red real y la CMDB | Exactitud del inventario |
 | Cumplimiento | Contrastar configuraciones con la política de bastionado y recoger evidencias (ENS, NIS2, RGPD) | Cobertura y desviaciones |
 
-## 8. Arquitectura y despliegue
+### 8. Arquitectura y despliegue
 
 | Modelo | Ventajas | Inconvenientes |
 |---|---|---|
@@ -171,7 +171,7 @@ Capas de referencia:
 
 Paso a producción: **laboratorio → solo lectura → recomendaciones → acciones con aprobación → autonomía acotada**.
 
-## 9. Seguridad y gobernanza
+### 9. Seguridad y gobernanza
 
 ### Riesgos: [OWASP Top 10 para aplicaciones agénticas](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/)
 
@@ -200,7 +200,7 @@ Paso a producción: **laboratorio → solo lectura → recomendaciones → accio
 - [ ] Parada de emergencia y procedimiento de reversión probados.
 - [ ] Pruebas de *red teaming* antes de producción y tras cada cambio relevante.
 
-## 10. Demostración práctica
+### 10. Demostración práctica
 
 **Escenario simulado y ficticio:** caída de servicio que afecta a 20.000 clientes de Movistar. Todos los datos son inventados y no se toca ningún sistema real.
 
@@ -315,7 +315,7 @@ if __name__ == "__main__":
 
 > **Qué demuestra y qué no:** muestra especialización, traspaso de contexto y aprobación humana. El flujo y la acción propuesta son fijos; no incluye planificación dinámica, MCP, A2A ni conexión con sistemas reales.
 
-## 11. Limitaciones y futuro
+### 11. Limitaciones y futuro
 
 | Aspecto | Realidad | Mitigación |
 |---|---|---|
@@ -335,11 +335,11 @@ if __name__ == "__main__":
 
 ---
 
-## Conclusión
+### Conclusión
 
 Un sistema multiagente aporta valor cuando el problema cruza varios dominios y se puede medir el resultado. Introduce complejidad, costes, latencia y nuevos riesgos de seguridad, por lo que la autonomía debe ganarse paso a paso.
 
-## Referencias
+### Referencias
 
 - [Model Context Protocol: especificación 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 - [A2A Protocol](https://a2a-protocol.org)
@@ -348,4 +348,4 @@ Un sistema multiagente aporta valor cuando el problema cruza varios dominios y s
 
 ---
 
-**Autor:** Antonio Taboada · [hackingyseguridad.com](http://www.hackingyseguridad.com/)
+[hackingyseguridad.com](http://www.hackingyseguridad.com/)
