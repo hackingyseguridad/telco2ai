@@ -1,6 +1,6 @@
 ## [IA] Sistemas multiagente: arquitecturas, integración, seguridad y aplicaciones en una Telco
 
-La inteligencia artificial está evolucionando desde los asistentes basados en LLM hacia sistemas capaces de **planificar, tomar decisiones, utilizar herramientas y ejecutar tareas** de forma autónoma. Aquí vemos cómo diseñar, integrar, desplegar y securizar estas arquitecturas dentro de una operadora de telecomunicaciones, **diferenciando las capacidades reales de las expectativas**.
+La inteligencia artificial evoluciona desde los asistentes basados en LLM hacia sistemas capaces de **planificar, tomar decisiones, utilizar herramientas y ejecutar tareas** de forma autónoma. Aquí vemos cómo diseñar, integrar, desplegar y securizar estas arquitecturas dentro de una operadora de telecomunicaciones, **diferenciando las capacidades reales de las expectativas**.
 
 ### indice
 
