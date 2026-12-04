@@ -1,5 +1,6 @@
 #!/bin/bash
-# mcp.sh - Extractor web mínimo para ser usado como tool MCP
+
+# mcp.sh - Extractor de información de una  web mínimo para ser usado como tool MCP
 # Uso: ./mcp.sh <url>
 
 set -euo pipefail
