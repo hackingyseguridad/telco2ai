@@ -341,6 +341,7 @@ Un sistema multiagente aporta valor cuando el problema cruza varios dominios y s
 
 ### Referencias
 
+- https://www.telefonica.com/es/sala-comunicacion/prensa/telefonica-nokia-unen-fuerzas-impulsar-adopcion-apis-red-agentic-ai/ 
 - [Model Context Protocol: especificación 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 - [A2A Protocol](https://a2a-protocol.org)
 - [Microsoft Agent Framework 1.0](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/)
