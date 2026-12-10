@@ -129,7 +129,7 @@ Estado a diciembre de 2026:
 - **MCP:** la [especificación 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/) introduce un núcleo sin estado, refuerza la autorización y contiene cambios incompatibles con versiones anteriores.
 - **A2A:** proyecto de la Linux Foundation con [versión 1.0 estable](https://opensource.googleblog.com/2026/04/a-year-of-open-collaboration-celebrating-the-anniversary-of-a2a.html).
 
-> Ninguno de los dos protocolos convierte en confiable a un agente o servidor: autenticación, autorización y validación siguen siendo responsabilidad del despliegue.
+> 
 
 ### 6. Plataformas y tecnologías
 
