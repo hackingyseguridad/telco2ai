@@ -346,6 +346,7 @@ Un sistema multiagente aporta valor cuando el problema cruza varios dominios y s
 - [A2A Protocol](https://a2a-protocol.org)
 - [Microsoft Agent Framework 1.0](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/)
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/)
+- https://ollama.com/library/qwen3:4b
 
 ---
 
