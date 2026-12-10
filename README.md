@@ -129,7 +129,7 @@ Estado a diciembre de 2026:
 - **MCP:** la [especificación 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/) introduce un núcleo sin estado, refuerza la autorización y contiene cambios incompatibles con versiones anteriores.
 - **A2A:** proyecto de la Linux Foundation con [versión 1.0 estable](https://opensource.googleblog.com/2026/04/a-year-of-open-collaboration-celebrating-the-anniversary-of-a2a.html).
 
-> 
+> MCP resuelve el problema de "conexión" entre agentes y herramientas/recursos, permitiendo que un agente invoque directamente bases de datos, API, sistemas de archivos y otras capacidades; A2A resuelve el problema de "colaboración" entre agentes y agentes
 
 ### 6. Plataformas y tecnologías
 
