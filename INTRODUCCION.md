@@ -16,6 +16,7 @@
 Referencias:
 
 https://ollama.com/library/qwen3
+https://ollama.com/library/qwen3.8
 
 
 
