@@ -1,10 +1,10 @@
-# Automatización simple con IA + Ollama + MCP + API
+## Automatización simple con IA + Ollama + MCP + API
 
 Demo mínima de un **agente de IA local** que gestiona equipos o servicios a partir de lenguaje natural: el usuario pregunta, un modelo de lenguaje decide qué herramienta usar, y un servidor MCP la ejecuta contra una API, SSH, Telnet, etc.
 
 ---
 
-## 1. Objetivo y alcance
+### 1. Objetivo y alcance
 
 - Demostrar que con **un modelo pequeño que corre en local (sin GPU)** se puede construir un asistente de gestión de red/sistemas.
 - Separar claramente tres responsabilidades: **decidir** (modelo), **orquestar** (script) y **ejecutar** (servidor MCP).
@@ -14,7 +14,7 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 
 ---
 
-## 2. Componentes
+### 2. Componentes
 
 | Componente | Función | Tecnología |
 |---|---|---|
@@ -26,11 +26,11 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 
 ---
 
-## 3. Modelo de IA
+### 3. Modelo de IA
 
 Modelo con **tool calling**, ejecutable en **CPU** y con poca memoria:
 
-| Modelo | Peso en disco | RAM orientativa | Comando | Tool calling |
+| Modelo | Peso en disco | RAM | Comando | Tool calling |
 |---|---|---|---|---|
 | Qwen3:8b | 5.2 GB | 8 GB | `ollama run qwen3:8b` | **Sí** |
 
@@ -40,7 +40,7 @@ Referencia: <https://ollama.com/library/qwen3:8b>
 
 ---
 
-## 4. ¿Qué función tiene Qwen3:8b con Tool Calling?
+### 4. ¿Qué función tiene Qwen3:8b con Tool Calling?
 
 **Qwen es el cerebro que interpreta y decide; no ejecuta nada por sí mismo.** Solo genera texto: o una respuesta, o una petición estructurada de herramienta (`tool_call`). Quien ejecuta es siempre el script/servidor MCP.
 
@@ -68,14 +68,14 @@ Aporta cuatro cosas:
 ### Modo de razonamiento (*thinking*)
 Qwen3 puede razonar antes de responder. Ayuda a elegir bien la herramienta, pero añade latencia en CPU. En Ollama se controla con el parámetro `think` (`true`/`false`); para consultas simples conviene desactivarlo.
 
-### Limitaciones de un modelo de 8B
+#### Limitaciones de un modelo de 8B
 - Puede **inventar argumentos** (un nombre de router que no existe) → validar siempre.
 - Puede **elegir mal** entre herramientas de descripción parecida → descripciones claras y pocas tools.
 - Con muchas tools o respuestas largas se degrada → limitar el tamaño de los resultados devueltos.
 
 ---
 
-## 5. Workflow de la demo
+### 5. Workflow de la demo
 
 El **script Python** es el orquestador: habla con Ollama (modelo Qwen3:8b) a través de su API y, cuando el modelo pide una herramienta, la ejecuta en el **servidor MCP**, que adapta la orden al protocolo de gestión (SSH, Telnet, API, …).
 
@@ -149,7 +149,7 @@ sequenceDiagram
 
 ---
 
-## 6. Ejemplo mínimo
+### 6. Ejemplo mínimo
 
 ### 6.1 Requisitos
 
