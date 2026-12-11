@@ -1,13 +1,12 @@
-
 #!/usr/bin/env python3
-"""Demo multiagente: incidencia de red SIMULADA con Qwen3:4b y Ollama."""
+"""Demo multiagente: incidencia de red SIMULADA con Qwen3:8b y Ollama."""
 
 import json
 import os
 import urllib.request
 
 URL = "http://localhost:11434/api/chat"
-MODELO = os.getenv("MODELO", "qwen3:4b")
+MODELO = os.getenv("MODELO", "qwen3:8b")
 
 DATOS = {
     "red": "10:02 PE-MAD-01 interfaz xe-0/0/1 DOWN. 10:02 sesión BGP caída. "
