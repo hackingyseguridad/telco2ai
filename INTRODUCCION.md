@@ -52,7 +52,7 @@ sequenceDiagram
     participant S as Script Python (cliente MCP)
     participant O as Ollama (qwen3:4b)
     participant M as Servidor MCP
-    participant A as API externa
+    participant A as API, telnet , ssh gestion, 
     U->>S: pregunta
     S->>O: pregunta + tools
     O-->>S: tool_call
