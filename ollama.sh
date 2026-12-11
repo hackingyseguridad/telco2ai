@@ -1,4 +1,4 @@
 
-# https://ollama.com/library/qwen3:4b
+# https://ollama.com/library/qwen3:8b
 
-ollama run qwen3:4b
+ollama run qwen3:8b
