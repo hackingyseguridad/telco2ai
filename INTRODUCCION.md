@@ -1,4 +1,7 @@
-## Automatizacion simple con IA + Ollama + MCP + API
+### Automatización simple con IA + Ollama + MCP + API
+
+
+
 
 ### Modelos de IA con Ollama, compatibles con CPU y poca memoria:
 
