@@ -2,8 +2,6 @@
 
 La inteligencia artificial evoluciona desde los asistentes basados en LLM hacia sistemas capaces de **planificar, tomar decisiones, utilizar herramientas y ejecutar tareas** de forma autónoma. Aquí vemos cómo diseñar, integrar, desplegar y securizar estas arquitecturas dentro de una operadora de telecomunicaciones, **diferenciando las capacidades reales de las expectativas**.
 
-> **Aviso:** material educativo. Los escenarios, equipos y cifras son **ficticios** y las demos trabajan en modo **simulado**: no se conectan a ningún equipo ni sistema real.
-
 ## Índice
 
 0. [Introducción: automatización simple con IA + Ollama + MCP + API](INTRODUCCION.md)
