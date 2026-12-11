@@ -4,6 +4,7 @@ La inteligencia artificial evoluciona desde los asistentes basados en LLM hacia 
 
 ### indice
 
+0. [Introduccion](#https://github.com/hackingyseguridad/telco2ai/blob/main/INTRODUCCION.md)
 1. [Evolución de la IA](#1-evolución-de-la-ia)
 2. [Anatomía de un agente](#2-anatomía-de-un-agente)
 3. [Arquitecturas multiagente](#3-arquitecturas-multiagente)
