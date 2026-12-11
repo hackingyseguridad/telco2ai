@@ -3,7 +3,7 @@
 
 
 
-### Modelos de IA con Ollama, compatibles con CPU y poca memoria:
+### Modelos de IA con Ollama, compatible con CPU, tool calling y poca memoria:
 
 | Modelo | -Peso- | -RAM- | Comando en Ollama | Tool Calling |
 |---|---|---|---|---|
