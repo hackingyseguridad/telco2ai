@@ -32,7 +32,7 @@ Qwen es el cerebro que interpreta y decide; no ejecuta nada por sí mismo. Concr
  ┌────────────────────────────┴───┐  ② pregunta + tools  ┌──────────────────┐
  │         Script Python          │ ───────────────────▶ │      Ollama      │
  │    (orquestador + cliente MCP) │ ◀─────────────────── │  ┌────────────┐  │
- │                                │  ③ tool_call         │  │  qwen3:4b  │  │
+ │                                │  ③ tool_call         │  │  qwen3:8b  │  │
  │                                │  ⑥ texto final       │  └────────────┘  │
  └──────┬─────────────────────────┘                      └──────────────────┘
         │ ④ ejecuta tool     ▲ ⑤ resultado
@@ -55,7 +55,7 @@ sequenceDiagram
     autonumber
     actor U as Usuario
     participant S as Script Python (cliente MCP)
-    participant O as Ollama (qwen3:4b)
+    participant O as Ollama (qwen3:8b)
     participant M as Servidor MCP
     participant A as API, telnet , ssh gestion, 
     U->>S: pregunta
