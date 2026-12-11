@@ -17,6 +17,8 @@
 
 ### Workflow de la demo, escenario simple:
 
+Script Python seria el Orquestador que da ordenes a traves de la API de Ollama(Modelo IA Qwen3:8b), al servidor MCP que conecta y  adapta las ordenes al protocoolo de gestion (SSH, Telnet, API, ... )
+
 ```text
 
  ┌─────────────┐
