@@ -17,17 +17,6 @@ La inteligencia artificial evoluciona desde los asistentes basados en LLM hacia 
 10. [Demostración práctica](#10-demostración-práctica)
 11. [Limitaciones y futuro](#11-limitaciones-y-futuro)
 
-### Contenido del repositorio
-
-| Fichero | Qué es |
-|---|---|
-| `README.md` | Este documento: conceptos, arquitecturas, seguridad y demo |
-| [`INTRODUCCION.md`](INTRODUCCION.md) | Demo con **MCP y *tool calling***: Ollama decide, un servidor MCP ejecuta |
-| `demomultiagente.py` | Demo multiagente de una incidencia de red simulada (solo biblioteca estándar) |
-| `orquestador.py`, `servidor_mcp.py`, `requirements.txt` | Demo de `INTRODUCCION.md` (cliente MCP + servidor MCP) |
-| `testollama.sh` | Comprueba Ollama: servidor, modelo instalado, capacidades y una consulta |
-| `pruebas/ollama_simulado.py` | Ollama falso para probar los scripts sin descargar ningún modelo |
-
 ---
 
 ## Arquitectura conceptual
