@@ -1,5 +1,32 @@
 
 
+## Workflow de la demo
+
+```text
+
+ ┌─────────────┐
+ │   Usuario   │
+ └──────┬──────┘
+        │ ① pregunta          ▲ ⑦ respuesta
+        ▼                     │
+ ┌────────────────────────────┴───┐  ② pregunta + tools  ┌──────────────────┐
+ │         Script Python          │ ───────────────────▶ │      Ollama      │
+ │    (orquestador + cliente MCP) │ ◀─────────────────── │  ┌────────────┐  │
+ │                                │  ③ tool_call         │  │  qwen3:4b  │  │
+ │                                │  ⑥ texto final       │  └────────────┘  │
+ └──────┬─────────────────────────┘                      └──────────────────┘
+        │ ④ ejecuta tool     ▲ ⑤ resultado
+        ▼                    │  (vuelve al modelo)
+ ┌───────────────────────────┴────┐
+ │          Servidor MCP          │
+ └──────┬─────────────────────────┘
+        │ petición HTTP      ▲ JSON
+        ▼                    │
+ ┌───────────────────────────┴────┐
+ │          API externa           │
+ └────────────────────────────────┘
+
+```
 
 | Modelo | -Peso- | -RAM- | Comando en Ollama | Tool Calling |
 |---|---|---|---|---|
