@@ -1,4 +1,4 @@
-# Automatización simple con IA + Ollama + MCP + API
+## Automatización simple con IA + Ollama + MCP + API
 
 Demo mínima de un **agente de IA local** que gestiona equipos o servicios a partir de lenguaje natural: el usuario pregunta, un modelo de lenguaje decide qué herramienta usar y un servidor MCP la ejecuta contra una API, SSH, Telnet, etc.
 
@@ -6,7 +6,7 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 
 ---
 
-## 1. Objetivo y alcance
+### 1. Objetivo y alcance
 
 - Demostrar que con **un modelo pequeño que corre en local (sin GPU)** se puede construir un asistente de gestión de red/sistemas.
 - Separar claramente tres responsabilidades: **decidir** (modelo), **orquestar** (script) y **ejecutar** (servidor MCP).
@@ -16,7 +16,7 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 
 ---
 
-## 2. Componentes
+### 2. Componentes
 
 | Componente | Función | Tecnología |
 |---|---|---|
@@ -38,7 +38,7 @@ Ficheros de esta demo:
 
 ---
 
-## 3. Modelo de IA
+### 3. Modelo de IA
 
 Modelo con **tool calling**, ejecutable en **CPU** y con poca memoria:
 
@@ -54,7 +54,7 @@ Referencia: <https://ollama.com/library/qwen3:8b>
 
 ---
 
-## 4. ¿Qué función tiene Qwen3:8b con Tool Calling?
+### 4. ¿Qué función tiene Qwen3:8b con Tool Calling?
 
 **Qwen es el cerebro que interpreta y decide; no ejecuta nada por sí mismo.** Solo genera texto: o una respuesta, o una petición estructurada de herramienta (`tool_call`). Quien ejecuta es siempre el script y el servidor MCP.
 
@@ -104,7 +104,7 @@ Qwen3 puede razonar antes de responder. Ayuda a elegir bien la herramienta, pero
 
 ---
 
-## 5. Workflow de la demo
+### 5. Workflow de la demo
 
 El **script Python** es el orquestador: habla con Ollama (modelo Qwen3:8b) a través de su API y, cuando el modelo pide una herramienta, la ejecuta en el **servidor MCP**, que adapta la orden al protocolo de gestión (SSH, Telnet, API, …).
 
@@ -179,7 +179,7 @@ sequenceDiagram
 
 ---
 
-## 6. Ejemplo mínimo
+### 6. Ejemplo mínimo
 
 ### 6.1 Requisitos
 
