@@ -1,6 +1,6 @@
+## Automatizacion simple con IA + Ollama + MCP + API
 
-
-### Modelos de IA con Ollama, compatibles con CPU y poca memoria
+### Modelos de IA con Ollama, compatibles con CPU y poca memoria:
 
 | Modelo | -Peso- | -RAM- | Comando en Ollama | Tool Calling |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 
 
 
-### Workflow de la demo, escenario simple
+### Workflow de la demo, escenario simple:
 
 ```text
 
@@ -39,6 +39,8 @@
  └────────────────────────────────┘
 
 ```
+
+### Proceso: 
 
 ```mermaid
 sequenceDiagram
