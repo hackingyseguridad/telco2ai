@@ -40,12 +40,36 @@
 
 ```
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant S as Script Python (cliente MCP)
+    participant O as Ollama (qwen3:4b)
+    participant M as Servidor MCP
+    participant A as API externa
+    U->>S: pregunta
+    S->>O: pregunta + tools
+    O-->>S: tool_call
+    S->>M: ejecuta tool
+    M->>A: petición HTTP
+    A-->>M: JSON
+    M-->>S: resultado
+    S->>O: resultado (mensaje tool)
+    O-->>S: texto final
+    S-->>U: respuesta
+```
+
+
 
 
 Referencias:
 
 https://ollama.com/library/qwen3
 
+#
+http://www.hackingyseguridad.com/
+#
 
 
 
