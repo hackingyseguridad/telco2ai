@@ -16,6 +16,12 @@
 
 Script Python seria el Orquestador que da ordenes a traves de la API de Ollama(Modelo IA Qwen3:8b), al servidor MCP que conecta y  adapta las ordenes al protocoolo de gestion (SSH, Telnet, API, ... )
 
+Qwen es el cerebro que interpreta y decide; no ejecuta nada por sí mismo. Concretamente aporta tres cosas:
+
+1. Entender lenguaje natural. El usuario escribe algo como "¿cuál es el estado del router?" o "reinicia la interfaz 3" sin saber comandos ni sintaxis de la API. Qwen traduce esa intención a una acción concreta.
+
+2. Elegir la herramienta y sus argumentos (tool calling). El script le envía la pregunta junto con el catálogo de tools que ofrece el servidor MCP. Qwen responde con un tool_call estructurado
+
 ```text
 
  ┌─────────────┐
@@ -69,7 +75,7 @@ sequenceDiagram
 
 Referencias:
 
-https://ollama.com/library/qwen3
+https://ollama.com/library/qwen3:8b
 
 #
 http://www.hackingyseguridad.com/
