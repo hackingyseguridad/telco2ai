@@ -44,13 +44,13 @@ Modelo con **tool calling**, ejecutable en **CPU** y con poca memoria:
 
 | Modelo | Peso en disco | RAM orientativa | Comando | Tool calling |
 |---|---|---|---|---|
-| Qwen3:8b | 5.2 GB | 8 GB | `ollama run qwen3:8b` | **Sí** |
+| qwen3.8:27b | 5.2 GB | 8 GB | `ollama run qwen3:8b` | **Sí** |
 
 > Los requisitos de RAM crecen con el tamaño del contexto (`num_ctx`). En CPU la respuesta puede tardar varios segundos por turno: es aceptable para una demo, no para tiempo real.
 
 Para confirmar que el modelo instalado declara soporte de herramientas, ejecuta `sh testollama.sh`: en la línea *Capacidades* debe aparecer `tools`.
 
-Referencia: <https://ollama.com/library/qwen3:8b>
+Referencia: <https://ollama.com/library/qwen3.8:27b>
 
 ---
 
