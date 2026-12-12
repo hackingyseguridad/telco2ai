@@ -14,6 +14,27 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 
 **Fuera de alcance de esta demo:** autenticación multiusuario, alta disponibilidad, memoria a largo plazo, varios agentes.
 
+Aspectos técnicos:
+
+- Lista blanca de herramientas: actualmente se construye dinámicamente a partir del catálogo MCP. Debería existir una lista de herramientas autorizadas independiente del catálogo.
+- Validación de argumentos: el servidor MCP la realiza, pero el orquestador debería validar también los parámetros contra su JSON Schema antes de ejecutar.
+- Prompt injection indirecta: recortar las respuestas y añadir instrucciones al prompt ayuda, pero no constituye una protección suficiente.
+- Auditoría: añadir identificadores de sesión, identidad del operador y protección de los registros.
+- Telnet: presentarlo únicamente como ejemplo de integración con infraestructura legacy, priorizando SSH y HTTPS.
+- Fiabilidad del modelo: comparar Qwen3:4b y Qwen3:8b en velocidad, consumo de RAM y porcentaje de llamadas correctas a herramientas.
+
+Caso de uso	Aplicación
+
+- Inventario de activos	Descubrimiento y correlación de infraestructura
+- Gestión de red	Diagnóstico de routers, switches e interfaces
+- Ciberseguridad	Correlación de vulnerabilidades y activos
+- SOC	Clasificación y enriquecimiento de alertas
+- NOC	Diagnóstico de incidencias de red
+- Arquitectura	Validación de configuraciones y estándares
+- Compliance	Comprobación de cifrados TLS, SSH y PQC
+- Pentesting	Automatización controlada de comprobaciones autorizadas
+
+
 ---
 
 ### 2. Componentes
