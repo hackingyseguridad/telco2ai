@@ -8,7 +8,7 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 
 ### 1. Objetivo y alcance
 
-- Demostrar que con **un modelo pequeño que corre en local (sin GPU)** se puede construir un asistente de gestión de red/sistemas.
+- Demostrar que con **un modelo abierto de 27B que corre en local** se puede construir un asistente de gestión de red/sistemas.
 - Separar claramente tres responsabilidades: **decidir** (modelo), **orquestar** (script) y **ejecutar** (servidor MCP).
 - Mantener el control: el modelo **propone**, el código **valida y ejecuta**.
 
@@ -22,7 +22,7 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 |---|---|---|
 | Usuario | Formula la petición en lenguaje natural | CLI / chat |
 | Script Python (`orquestador.py`) | Orquestador y cliente MCP; mantiene el historial, valida, pide confirmación y audita | `ollama`, `mcp` |
-| Ollama + Qwen3:8b | Interpreta la petición, elige la herramienta y redacta la respuesta | API `/api/chat` |
+| Ollama + qwen3.8:27b | Interpreta la petición, elige la herramienta y redacta la respuesta | API `/api/chat` |
 | Servidor MCP (`servidor_mcp.py`) | Publica el catálogo de *tools*, valida argumentos y las ejecuta; adapta la orden al protocolo de gestión | `MCPServer` (SDK Python de MCP 2.x) |
 | API / SSH / Telnet | Sistema gestionado (router, switch, servicio). Por defecto, un inventario simulado en memoria | HTTP, SSH, Telnet… |
 
@@ -40,13 +40,15 @@ Ficheros de esta demo:
 
 ### 3. Modelo de IA
 
-Modelo con **tool calling**, ejecutable en **CPU** y con poca memoria:
+**qwen3.8:27b**: modelo abierto con **tool calling**, razonamiento opcional y visión (esta demo solo usa texto).
 
-| Modelo | Peso en disco | RAM orientativa | Comando | Tool calling |
-|---|---|---|---|---|
-| qwen3.8:27b | 5.2 GB | 8 GB | `ollama run qwen3:8b` | **Sí** |
+| Modelo | Parámetros | Descarga | Memoria orientativa | Contexto máximo | Comando |
+|---|---|---|---|---|---|
+| `qwen3.8:27b` (Q4_K_M) | 27,3B | 18 GB | GPU de 24 GB, o 32 GB de memoria unificada o RAM | 256K | `ollama run qwen3.8:27b` |
 
-> Los requisitos de RAM crecen con el tamaño del contexto (`num_ctx`). En CPU la respuesta puede tardar varios segundos por turno: es aceptable para una demo, no para tiempo real.
+> - Requiere una versión reciente de Ollama (0.32.12 o posterior). Actualízalo antes de descargar el modelo.
+> - La memoria crece con el contexto (`num_ctx`). La demo lo fija en 16384 (orquestador) y 4096 (`demomultiagente.py`): suficiente para estos datos y mucho menor que el máximo.
+> - Solo con CPU es lento: cada turno puede tardar minutos.
 
 Para confirmar que el modelo instalado declara soporte de herramientas, ejecuta `sh testollama.sh`: en la línea *Capacidades* debe aparecer `tools`.
 
@@ -54,7 +56,7 @@ Referencia: <https://ollama.com/library/qwen3.8:27b>
 
 ---
 
-### 4. ¿Qué función tiene Qwen3:8b con Tool Calling?
+### 4. ¿Qué función tiene qwen3.8:27b con Tool Calling?
 
 **Qwen es el cerebro que interpreta y decide; no ejecuta nada por sí mismo.** Solo genera texto: o una respuesta, o una petición estructurada de herramienta (`tool_call`). Quien ejecuta es siempre el script y el servidor MCP.
 
@@ -93,9 +95,9 @@ Aporta cuatro cosas:
 
 ### Modo de razonamiento (*thinking*)
 
-Qwen3 puede razonar antes de responder. Ayuda a elegir bien la herramienta, pero añade latencia en CPU y consume `num_predict`. En Ollama se controla con el parámetro `think` (`true`/`false`). El orquestador lo desactiva por defecto; para activarlo: `THINK=1 python3 orquestador.py`.
+qwen3.8 razona **por defecto** antes de responder. Ayuda a elegir bien la herramienta, pero añade mucha latencia y el razonamiento ocupa contexto y cuenta para `num_predict`. En Ollama se controla con el parámetro `think` (`true`/`false`). Los scripts lo desactivan; para activarlo en el orquestador: `THINK=1 NUM_CTX=32768 python3 orquestador.py` (necesita más memoria).
 
-### Limitaciones de un modelo de 8B
+### Limitaciones de un modelo local de 27B
 
 - Puede **inventar argumentos** (un router que no existe) → validar siempre, también en el servidor.
 - Puede **elegir mal** entre herramientas de descripción parecida → descripciones claras y pocas herramientas.
@@ -106,7 +108,7 @@ Qwen3 puede razonar antes de responder. Ayuda a elegir bien la herramienta, pero
 
 ### 5. Workflow de la demo
 
-El **script Python** es el orquestador: habla con Ollama (modelo Qwen3:8b) a través de su API y, cuando el modelo pide una herramienta, la ejecuta en el **servidor MCP**, que adapta la orden al protocolo de gestión (SSH, Telnet, API, …).
+El **script Python** es el orquestador: habla con Ollama (modelo qwen3.8:27b) a través de su API y, cuando el modelo pide una herramienta, la ejecuta en el **servidor MCP**, que adapta la orden al protocolo de gestión (SSH, Telnet, API, …).
 
 ```text
  ┌─────────────┐
@@ -117,7 +119,7 @@ El **script Python** es el orquestador: habla con Ollama (modelo Qwen3:8b) a tra
  ┌────────────────────────────┴───┐  ② pregunta + tools  ┌──────────────────┐
  │         Script Python          │ ───────────────────▶ │      Ollama      │
  │    (orquestador + cliente MCP) │ ◀─────────────────── │  ┌────────────┐  │
- │                                │  ③ tool_call         │  │  qwen3:8b  │  │
+ │                                │  ③ tool_call         │  │qwen3.8:27b │  │
  │                                │ ───────────────────▶ │  └────────────┘  │
  │                                │  ⑥ resultado (tool)  │                  │
  │                                │ ◀─────────────────── │                  │
@@ -153,7 +155,7 @@ sequenceDiagram
     autonumber
     actor U as Usuario
     participant S as Script Python (cliente MCP)
-    participant O as Ollama (qwen3:8b)
+    participant O as Ollama (qwen3.8:27b)
     participant M as Servidor MCP
     participant A as API / SSH / Telnet
 
@@ -187,7 +189,7 @@ sequenceDiagram
 - [Ollama](https://ollama.com) en ejecución y el modelo descargado.
 
 ```bash
-ollama pull qwen3:8b
+ollama pull qwen3.8:27b
 pip install -r requirements.txt     # mcp>=2,<3, ollama, httpx
 sh testollama.sh                    # comprueba servidor, modelo y capacidades
 ```
@@ -280,13 +282,13 @@ if __name__ == "__main__":
 
 ```python
 #!/usr/bin/env python3
-"""Orquestador de demo: Ollama (Qwen3:8b) decide, el servidor MCP ejecuta.
+"""Orquestador de demo: Ollama (qwen3.8:27b) decide, el servidor MCP ejecuta.
 
 El modelo solo PROPONE llamadas a herramientas; este script las valida, pide
 confirmación humana en las que modifican el equipo, las ejecuta vía MCP y audita todo.
 
 Uso:  python3 orquestador.py ["pregunta"]
-Variables: MODELO (qwen3:8b), THINK (0/1), OLLAMA_HOST, API_URL (la usa el servidor MCP)
+Variables: MODELO (qwen3.8:27b), THINK (0/1), NUM_CTX (16384), OLLAMA_HOST, API_URL (la usa el servidor MCP)
 """
 import asyncio
 import json
@@ -298,8 +300,9 @@ from pathlib import Path
 import ollama
 from mcp import Client, StdioServerParameters
 
-MODELO = os.getenv("MODELO", "qwen3:8b")
-THINK = os.getenv("THINK", "0") == "1"
+MODELO = os.getenv("MODELO", "qwen3.8:27b")
+THINK = os.getenv("THINK", "0") == "1"   # qwen3.8 razona por defecto: aquí se desactiva
+NUM_CTX = int(os.getenv("NUM_CTX", "16384"))  # sin fijarlo, Ollama puede recortar el contexto
 MAX_ITER = 5            # límite de vueltas del bucle del agente
 MAX_SALIDA = 2000       # caracteres de resultado que se devuelven al modelo
 REQUIEREN_CONFIRMACION = {"reiniciar_interfaz"}   # herramientas que modifican el equipo
@@ -367,7 +370,8 @@ async def main(pregunta: str) -> None:
         for _ in range(MAX_ITER):
             resp = await asyncio.to_thread(
                 ollama.chat, model=MODELO, messages=msgs, tools=tools, think=THINK,
-                options={"num_ctx": 8192, "temperature": 0})
+                keep_alive="10m",   # evita recargar 18 GB mientras el operador confirma
+                options={"num_ctx": NUM_CTX, "temperature": 0})
             msgs.append(resp.message)
             if not resp.message.tool_calls:
                 print(resp.message.content)
@@ -417,7 +421,7 @@ OLLAMA_HOST=127.0.0.1:11999 python3 orquestador.py "reinicia la interfaz 3 de R1
 ESCENARIO=malicioso python3 pruebas/ollama_simulado.py 11996 &   # herramienta inventada, router fuera de lista
 ```
 
-Comprobado con el simulado: ejecución encadenada de dos herramientas, rechazo de una herramienta inexistente, rechazo de un router fuera de la lista blanca (el motivo llega al modelo), cancelación al contestar «N», corte por `MAX_ITER` y paso de `API_URL` al servidor MCP. **No** comprueba la calidad de las decisiones de Qwen3:8b: eso solo se ve con el modelo real.
+Comprobado con el simulado: ejecución encadenada de dos herramientas, rechazo de una herramienta inexistente, rechazo de un router fuera de la lista blanca (el motivo llega al modelo), cancelación al contestar «N», corte por `MAX_ITER` y paso de `API_URL` al servidor MCP. **No** comprueba la calidad de las decisiones de qwen3.8:27b: eso solo se ve con el modelo real.
 
 ### 6.6 Notas de versión del SDK de MCP
 
@@ -461,14 +465,14 @@ Se complementan: la primera enseña especialización y traspaso de contexto; est
 - Transporte MCP por HTTP (Streamable HTTP) en lugar de stdio, para un servidor remoto, con autenticación.
 - Más herramientas (inventario, backups de configuración, alarmas) y varias fuentes de datos (ver sección 5 del README).
 - Varios agentes especializados, cada uno con su propio conjunto de herramientas (ver el material de sistemas multiagente).
-- Modelos mayores (14B/32B) si hay GPU, para mejorar la fiabilidad en la elección de herramientas.
+- Comparar otros modelos (tamaño, cuantización, con y sin razonamiento) para medir qué fiabilidad y latencia ofrece cada uno.
 - Evaluaciones automáticas: un conjunto de preguntas con la herramienta esperada, para medir aciertos al cambiar de modelo.
 
 ---
 
 ## Referencias
 
-- Qwen3:8b en Ollama: <https://ollama.com/library/qwen3:8b>
+- qwen3.8:27b en Ollama: <https://ollama.com/library/qwen3.8:27b>
 - Ollama, *tool calling*: <https://docs.ollama.com/capabilities/tool-calling>
 - Model Context Protocol: <https://modelcontextprotocol.io>
 - MCP, especificación 2026-07-28: <https://blog.modelcontextprotocol.io/posts/2026-07-28/>

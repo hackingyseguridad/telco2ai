@@ -256,12 +256,12 @@ sequenceDiagram
 - [Ollama](https://ollama.com) en ejecución y el modelo descargado:
 
 ```bash
-ollama pull qwen3:8b
+ollama pull qwen3.8:27b
 sh testollama.sh                 # comprueba servidor, modelo y capacidades
 python3 demomultiagente.py
 ```
 
-`qwen3:8b` ocupa unos 5 GB y puede ejecutarse sin GPU, aunque despacio. Un modelo pequeño se equivoca más que uno grande: revisa siempre sus respuestas. Para usar otro modelo: `MODELO=nombre_del_modelo python3 demomultiagente.py`. Si Ollama no está en la máquina local: `OLLAMA_HOST=192.0.2.10:11434 python3 demomultiagente.py`.
+`qwen3.8:27b` ocupa unos 18 GB y necesita una versión reciente de Ollama. Lo recomendable es una GPU de 24 GB o un equipo con 32 GB de memoria unificada; solo con CPU funciona si hay RAM suficiente (orientativamente, 32 GB), pero cada respuesta puede tardar minutos (`TIMEOUT` permite ampliar la espera, 900 s por defecto). También puede equivocarse: revisa siempre sus respuestas. Para usar otro modelo: `MODELO=nombre_del_modelo python3 demomultiagente.py`. Si Ollama no está en la máquina local: `OLLAMA_HOST=192.0.2.10:11434 python3 demomultiagente.py`.
 
 ### `demomultiagente.py`
 
@@ -280,12 +280,12 @@ Qué hace el código además de llamar al modelo:
 - **La acción sale del código:** «revertir CHG-001 en PE-MAD-01» se obtiene de los datos con expresiones regulares, no del texto del modelo.
 - **Validación determinista:** comprueba que el ticket cita el cambio y el número de clientes; si no, avisa de que no es fiable.
 - **Errores claros:** Ollama caído, modelo no instalado o respuesta truncada por `num_predict`.
-- **`think: false`:** evita que Qwen3 gaste los tokens en razonar; `keep_alive` mantiene el modelo cargado entre agentes.
+- **`think: false`:** evita que qwen3.8 (que razona por defecto) gaste los tokens en razonar; `keep_alive` mantiene el modelo cargado entre agentes.
 
 Forma de la salida (el contenido exacto lo genera el modelo y varía de una ejecución a otra):
 
 ```text
-[MODELO] qwen3:8b  (http://localhost:11434)
+[MODELO] qwen3.8:27b  (http://localhost:11434)
 
 [RED] (… s)
 Fallo: <equipo e interfaz>
@@ -346,7 +346,7 @@ Un sistema multiagente aporta valor cuando el problema cruza varios dominios y s
 - [Microsoft Agent Framework 1.0](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/)
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [Ollama: *tool calling*](https://docs.ollama.com/capabilities/tool-calling)
-- [Qwen3:8b en Ollama](https://ollama.com/library/qwen3:8b)
+- [qwen3.8:27b en Ollama](https://ollama.com/library/qwen3.8:27b)
 
 ---
 

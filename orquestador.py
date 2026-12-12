@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Orquestador de demo: Ollama (Qwen3:8b) decide, el servidor MCP ejecuta.
+"""Orquestador de demo: Ollama (qwen3.8:27b) decide, el servidor MCP ejecuta.
 
 El modelo solo PROPONE llamadas a herramientas; este script las valida, pide
 confirmación humana en las que modifican el equipo, las ejecuta vía MCP y audita todo.
 
 Uso:  python3 orquestador.py ["pregunta"]
-Variables: MODELO (qwen3:8b), THINK (0/1), OLLAMA_HOST, API_URL (la usa el servidor MCP)
+Variables: MODELO (qwen3.8:27b), THINK (0/1), NUM_CTX (16384), OLLAMA_HOST, API_URL (la usa el servidor MCP)
 """
 import asyncio
 import json
@@ -17,8 +17,9 @@ from pathlib import Path
 import ollama
 from mcp import Client, StdioServerParameters
 
-MODELO = os.getenv("MODELO", "qwen3:8b")
-THINK = os.getenv("THINK", "0") == "1"
+MODELO = os.getenv("MODELO", "qwen3.8:27b")
+THINK = os.getenv("THINK", "0") == "1"   # qwen3.8 razona por defecto: aquí se desactiva
+NUM_CTX = int(os.getenv("NUM_CTX", "16384"))  # sin fijarlo, Ollama puede recortar el contexto
 MAX_ITER = 5            # límite de vueltas del bucle del agente
 MAX_SALIDA = 2000       # caracteres de resultado que se devuelven al modelo
 REQUIEREN_CONFIRMACION = {"reiniciar_interfaz"}   # herramientas que modifican el equipo
@@ -86,7 +87,8 @@ async def main(pregunta: str) -> None:
         for _ in range(MAX_ITER):
             resp = await asyncio.to_thread(
                 ollama.chat, model=MODELO, messages=msgs, tools=tools, think=THINK,
-                options={"num_ctx": 8192, "temperature": 0})
+                keep_alive="10m",   # evita recargar 18 GB mientras el operador confirma
+                options={"num_ctx": NUM_CTX, "temperature": 0})
             msgs.append(resp.message)
             if not resp.message.tool_calls:
                 print(resp.message.content)
