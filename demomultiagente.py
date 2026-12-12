@@ -24,7 +24,7 @@ HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 if not HOST.startswith(("http://", "https://")):
     HOST = "http://" + HOST
 URL = HOST.rstrip("/") + "/api/chat"
-MODELO = os.getenv("MODELO", "qwen3:8b")
+MODELO = os.getenv("MODELO", "qwen3.8:27b")
 
 DATOS = {
     "red": "10:02 PE-MAD-01 interfaz xe-0/0/1 DOWN. 10:02 sesión BGP caída. "
