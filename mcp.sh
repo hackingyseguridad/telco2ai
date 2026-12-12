@@ -1,73 +1,26 @@
-#!/bin/bash
+#!/bin/sh
+# mcp.sh - Extrae título y texto de una web. Uso: sh mcp.sh <url>
+# Requiere: curl y jq
 
-# mcp.sh - Extractor de información de una  web mínimo para ser usado como tool MCP
-# Uso: ./mcp.sh <url>
+case "${1:-}" in
+    http://*|https://*) ;;
+    *) echo "Uso: sh mcp.sh http://sitio" >&2; exit 1 ;;
+esac
 
-set -euo pipefail
+HTML=$(curl -sfL -m 10 "$1") || { echo "Error al descargar $1" >&2; exit 1; }
+# Las páginas en ISO-8859-1 (como google.es) se pasan a UTF-8
+printf '%s' "$HTML" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1 ||
+    HTML=$(printf '%s' "$HTML" | iconv -f ISO-8859-1 -t UTF-8)
+HTML=$(printf '%s' "$HTML" | tr '\r\n' '  ')
 
-MAX_SIZE=1048576
-TIMEOUT=10
+TITULO=$(printf '%s' "$HTML" | sed -n 's/.*<title[^>]*>\([^<]*\)<\/title>.*/\1/Ip')
+# Parte por cada </script> y </style> para borrar solo esos bloques
+TEXTO=$(printf '%s' "$HTML" |
+    sed 's/<\/script>/\n/Ig' | sed 's/<script.*//I' | tr '\n' ' ' |
+    sed 's/<\/style>/\n/Ig' | sed 's/<style.*//I' | tr '\n' ' ' |
+    sed 's/<[^>]*>/ /g; s/&nbsp;/ /g' | tr -s ' ' | cut -c1-500)
 
-extract_text() {
-    local html="$1"
-    printf '%s' "$html" | sed -e 's/<script[^>]*>.*<\/script>//g' -e 's/<style[^>]*>.*<\/style>//g' | sed 's/<[^>]*>//g' | tr -s ' \n' ' ' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
-}
+jq -n --arg t "URL: $1
+Título: $TITULO
+Texto: $TEXTO" '{content: [{type: "text", text: $t}]}'
 
-extract_links() {
-    local html="$1"
-    if printf '' | grep -qP '' 2>/dev/null; then
-        printf '%s' "$html" | grep -oP 'href="\K[^"]+' | head -20
-    else
-        printf '%s' "$html" | grep -o 'href="[^"]*"' | sed 's/href="//;s/"//' | head -20
-    fi
-}
-
-if [ $# -lt 1 ]; then
-    echo '{"error": "Se requiere una URL como argumento."}' >&2
-    exit 1
-fi
-
-TARGET_URL="$1"
-
-if [[ ! "$TARGET_URL" =~ ^https?:// ]]; then
-    echo '{"error": "URL inválida. Debe comenzar con http:// o https://"}' >&2
-    exit 1
-fi
-
-HTML_CONTENT=$(curl -sL -m "$TIMEOUT" --max-filesize "$MAX_SIZE" -A "Mozilla/5.0 (Compatible; MCP-Bash-Extractor/1.0)" "$TARGET_URL" 2>/dev/null) || {
-    echo '{"error": "Fallo al descargar la página o tiempo de espera agotado."}' >&2
-    exit 1
-}
-
-if [ -z "$HTML_CONTENT" ]; then
-    echo '{"error": "La página está vacía o no se pudo obtener contenido."}' >&2
-    exit 1
-fi
-
-TITLE=$(printf '%s' "$HTML_CONTENT" | tr '\n' ' ' | grep -oP '(?<=<title>).*?(?=</title>)' | head -1 | sed 's/<[^>]*>//g')
-TITLE=${TITLE:-"Sin título"}
-
-LINKS_JSON=$(extract_links "$HTML_CONTENT" | jq -R -s 'split("\n") | map(select(length > 0)) | .[0:10]')
-
-CLEAN_TEXT=$(extract_text "$HTML_CONTENT")
-TRUNCATED_TEXT=$(printf '%s' "$CLEAN_TEXT" | cut -c1-500)
-if [ ${#CLEAN_TEXT} -gt 500 ]; then
-    TRUNCATED_TEXT="$TRUNCATED_TEXT..."
-fi
-
-jq -n \
-    --arg url "$TARGET_URL" \
-    --arg title "$TITLE" \
-    --arg text "$TRUNCATED_TEXT" \
-    --argjson links "$LINKS_JSON" \
-    '{
-        "content": [
-            {
-                "type": "text",
-                "text": ("URL: " + $url + "\n" +
-                         "Título: " + $title + "\n" +
-                         "Enlaces encontrados (primeros 10): " + ($links | join(", ")) + "\n" +
-                         "Texto (resumen): " + $text)
-            }
-        ]
-    }'
