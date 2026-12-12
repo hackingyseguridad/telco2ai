@@ -2,7 +2,7 @@
 
 Demo mínima de un **agente de IA local** que gestiona equipos o servicios a partir de lenguaje natural: el usuario pregunta, un modelo de lenguaje decide qué herramienta usar y un servidor MCP la ejecuta contra una API, SSH, Telnet, etc.
 
-> Es la versión **con herramientas** (*tool calling*) del material de [sistemas multiagente en una Telco](README.md). Todo funciona en **modo simulado** por defecto: no toca ningún equipo real.
+> Es la versión **con herramientas** (*tool calling*). Todo funciona en **modo simulado** por defecto: no toca ningún equipo real.
 
 ---
 
