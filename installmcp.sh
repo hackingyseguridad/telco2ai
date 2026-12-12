@@ -1,5 +1,7 @@
 
 
+apt install -y jq
+
 # Instalar y ejecutar servidor MCP en Kali; 
 
 sudo apt install mcp-kali-server
