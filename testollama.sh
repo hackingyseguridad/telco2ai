@@ -7,7 +7,7 @@
 
 HOST="${OLLAMA_HOST:-http://localhost:11434}"
 case "$HOST" in http://*|https://*) ;; *) HOST="http://$HOST" ;; esac
-MODELO="${MODELO:-qwen3:8b}"
+MODELO="${MODELO:-qwen3.8:27b}"
 
 # Escapa \ y " para incrustar texto en JSON (las preguntas son de una línea).
 json_escape() {
