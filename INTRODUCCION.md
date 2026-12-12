@@ -1,6 +1,8 @@
 ## Automatización simple con IA + Ollama + MCP + API
 
 Demo mínima de un **agente de IA local** que gestiona equipos o servicios a partir de lenguaje natural: el usuario pregunta, un modelo de lenguaje decide qué herramienta usar y un servidor MCP la ejecuta contra una API, SSH, Telnet, etc.
+inteligencia artificial capaz de responder preguntas, sino en dotarla de herramientas que le permitan interactuar con los sistemas, tomar decisiones y ejecutar acciones bajo una arquitectura de seguridad y control.
+
 
 > Es la versión **con herramientas** (*tool calling*). Todo funciona en **modo simulado** por defecto: no toca ningún equipo real.
 
