@@ -5,7 +5,7 @@ import os
 import urllib.request
 
 URL = "http://localhost:11434/api/chat"
-MODELO = os.getenv("MODELO", "qwen3:8b")
+MODELO = os.getenv("MODELO", "qwen3.8:27b")
 
 def preguntar(pregunta: str) -> str:
     cuerpo = json.dumps({
