@@ -26,16 +26,6 @@ Demo mínima de un **agente de IA local** que gestiona equipos o servicios a par
 | Servidor MCP (`servidor_mcp.py`) | Publica el catálogo de *tools*, valida argumentos y las ejecuta; adapta la orden al protocolo de gestión | `MCPServer` (SDK Python de MCP 2.x) |
 | API / SSH / Telnet | Sistema gestionado (router, switch, servicio). Por defecto, un inventario simulado en memoria | HTTP, SSH, Telnet… |
 
-Ficheros de esta demo:
-
-| Fichero | Para qué sirve |
-|---|---|
-| `servidor_mcp.py` | Servidor MCP con tres herramientas: `estado_router`, `estado_interfaz` (lectura) y `reiniciar_interfaz` (modifica) |
-| `orquestador.py` | Bucle del agente: Ollama ↔ MCP, con lista blanca, confirmación humana y auditoría |
-| `requirements.txt` | Dependencias de Python |
-| `testollama.sh` | Comprueba que Ollama responde, que el modelo está instalado y qué capacidades declara |
-| `pruebas/ollama_simulado.py` | Ollama falso para probar el flujo sin descargar ningún modelo |
-
 ---
 
 ### 3. Modelo de IA
