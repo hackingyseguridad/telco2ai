@@ -2,8 +2,7 @@
 
 Demo de un **agente de IA local** para reconocimiento de sistemas y webs a partir de lenguaje natural: el usuario pide, un modelo que corre en [Ollama](https://ollama.com) decide qué herramienta usar y un script en Bash la ejecuta.
 
-> [!WARNING]
-> Las herramientas son **reales**: no hay modo simulado. `nmap`, `httpx`, `whatweb` y la descarga de páginas envían tráfico al objetivo. Úsalas solo contra sistemas propios o con **autorización por escrito**.
+
 
 ---
 
