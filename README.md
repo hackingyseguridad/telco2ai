@@ -337,8 +337,7 @@ python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 ./venv/bin/python orquestador.py "analiza www.ejemplo.com con whatweb"
 ```
 
-> [!WARNING]
-> Estas herramientas actúan sobre sistemas reales. Úsalas solo contra activos propios o con **autorización por escrito**.
+
 
 Instalación, uso de cada script, controles y problemas frecuentes: [`INTRODUCCION.md`](INTRODUCCION.md).
 
