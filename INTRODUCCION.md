@@ -31,7 +31,7 @@ Demo de un **agente de IA local** para reconocimiento de sistemas y webs a parti
 | [`mcp2ripe.sh`](mcp2ripe.sh) | Servidor MCP: ASN, prefijo, contacto de abuso, geolocalización y DNS inverso | [RIPEstat](https://stat.ripe.net/) |
 | [`mcp2web.sh`](mcp2web.sh) | Script de un solo uso (**no es servidor MCP**): título y texto de una página | `curl`, `jq` |
 
-<img style="float:left" alt="http://hackingyseguridad.com/" src="https://github.com/hackingyseguridad/telco2ai/blob/main/flujo.png">
+
 
 
 ```mermaid
@@ -244,6 +244,10 @@ Arranca los cuatro servidores MCP, obtiene su catálogo (`list_tools`), lo entre
 - **Ficheros de resultados:** `nmap` sobrescribe `resultado.*` en cada escaneo.
 
 ---
+
+<img style="float:left" alt="http://hackingyseguridad.com/" src="https://github.com/hackingyseguridad/telco2ai/blob/main/flujo.png">
+
+
 
 ### 10. Problemas frecuentes
 
