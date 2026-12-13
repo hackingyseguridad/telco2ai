@@ -12,7 +12,7 @@ set -f    # sin expansion de comodines
 
 escanear () {
     $NMAP -Pn $1 $2 $3 $4 $5 -sVC -O --script=default,banner,vuln,vulners \
-        --script-args mincvss=7 -p- --open \
+        --script-args mincvss=7  --open \
         -oX resultado.xml -oG resultado.csv -oN resultado.txt
 }
 
