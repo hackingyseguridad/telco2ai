@@ -1,3 +1,5 @@
+<img style="float:left" alt="http://hackingyseguridad.com/" src="https://github.com/hackingyseguridad/telco2ai/blob/main/banner2.png">
+
 ## Automatización simple con IA + Ollama + MCP
 
 Demo de un **agente de IA local** para reconocimiento de sistemas y webs a partir de lenguaje natural: el usuario pide, un modelo que corre en [Ollama](https://ollama.com) decide qué herramienta usar y un script en Bash la ejecuta.
@@ -28,6 +30,9 @@ Demo de un **agente de IA local** para reconocimiento de sistemas y webs a parti
 | [`mcp2whatweb.sh`](mcp2whatweb.sh) | Servidor MCP: tecnologías y plugins | `whatweb` |
 | [`mcp2ripe.sh`](mcp2ripe.sh) | Servidor MCP: ASN, prefijo, contacto de abuso, geolocalización y DNS inverso | [RIPEstat](https://stat.ripe.net/) |
 | [`mcp2web.sh`](mcp2web.sh) | Script de un solo uso (**no es servidor MCP**): título y texto de una página | `curl`, `jq` |
+
+<img style="float:left" alt="http://hackingyseguridad.com/" src="https://github.com/hackingyseguridad/telco2ai/blob/main/flujo.png">
+
 
 ```mermaid
 flowchart LR
