@@ -1,6 +1,6 @@
 #!/bin/bash
 # Orquestador IA: Ollama planifica, analiza, correlaciona y redacta; los mcp2*.sh ejecutan.
-# Compatible con Bash 1.0.x: sin $(( )), sin ${VAR#...}/${VAR%...}/${VAR##...},
+# Compatible con Bash 1.0.x: sin $(( )), sin ${VAR#...}/${VAR%...}/${VAR##...}, con modelo IA qwen3.8:27b
 # sin [[ ]], sin arrays, sin "local". Solo backticks, sed, awk, expr y basename.
 # Uso: sh orquestador2.sh "analiza www.ejemplo.com con whatweb"   (solo objetivos autorizados)
 # Variables: MODELO, OLLAMA_HOST, PASOS (6), PIENSA=true|low|medium (razonamiento en el informe), CTX (16384)
@@ -10,7 +10,7 @@
 [ -n "$BASH_VERSION" ] || exec bash "$0" "$@"
 set -f
 umask 077
-MODELO=${MODELO:-qwen3:14b}
+MODELO=${MODELO:-qwen3.8:27b}
 HOST=${OLLAMA_HOST:-http://127.0.0.1:11434}
 case "$HOST" in http*) ;; *) HOST=http://$HOST ;; esac
 PASOS=${PASOS:-6}
