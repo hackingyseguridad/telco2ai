@@ -1,6 +1,6 @@
 <img style="float:left" alt="http://hackingyseguridad.com/" src="https://github.com/hackingyseguridad/telco2ai/blob/main/banner2.png">
 
-## Automatización simple con IA + Ollama + MCP
+## Automatización simple con Orquestador + MCP + modelo IA qwen3.8:27b con Ollama en local offline
 
 Demo de un **agente de IA local** para reconocimiento de sistemas y webs a partir de lenguaje natural: el usuario pide, un modelo que corre en [Ollama](https://ollama.com) decide qué herramienta usar y un script en Bash la ejecuta.
 
