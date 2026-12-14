@@ -279,6 +279,6 @@ Arranca los cuatro servidores MCP, obtiene su catálogo (`list_tools`), lo entre
 - [IA en local offline. privacidad, sin conexion a internet](https://github.com/hackingyseguridad/ialocal)
 - [Ollama: *tool calling*](https://docs.ollama.com/capabilities/tool-calling)
 - [qwen3.8:27b en Ollama](https://ollama.com/library/qwen3.8:27b)
-- [Model Context Protocol](https://modelcontextprotocol.io)
+- [MCP Model Context Protocol](https://modelcontextprotocol.io)
 - [RIPEstat Data API](https://stat.ripe.net/docs/data-api/ripestat-data-api)
 - [hackingyseguridad.com](http://www.hackingyseguridad.com/)
