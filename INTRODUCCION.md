@@ -248,23 +248,9 @@ Arranca los cuatro servidores MCP, obtiene su catálogo (`list_tools`), lo entre
 <img style="float:left" alt="http://hackingyseguridad.com/" src="https://github.com/hackingyseguridad/telco2ai/blob/main/flujo.png">
 
 
-
-### 10. Problemas frecuentes
-
-| Síntoma | Causa y solución |
-|---|---|
-| `ModuleNotFoundError: No module named 'ollama'` | Se usó el Python del sistema: ejecuta `./venv/bin/python orquestador.py` |
-| `ERROR de Ollama` | Comprueba que está en marcha y el modelo descargado: `ollama list` |
-| `no address for ...` | El nombre no resuelve: revisa la ortografía y el DNS |
-| `403 Forbidden` con `HTTPServer[cloudflare]` | Un WAF bloquea la petición; si la web es tuya, permite tu IP |
-| `httpx` no reconoce las opciones | Es el `httpx` de Python: instala `httpx-toolkit` |
-| `TCP/IP fingerprinting (for OS scan) requires root privileges` | Ejecuta con `sudo` o quita `-O` |
-| `jq: not found` | `sudo apt install jq` (lo usa `mcp2web.sh`) |
-| Respuestas de MCP rotas | Ejecuta con `bash`, no con `sh` |
-
 ---
 
-### 11. Posibles ampliaciones
+### 10. Posibles ampliaciones
 
 - Nuevas herramientas como scripts MCP (DNS, TLS, listas negras).
 - Transporte MCP por HTTP (Streamable HTTP) con autenticación.
