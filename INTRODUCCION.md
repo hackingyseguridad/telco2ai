@@ -79,7 +79,7 @@ python3 -m venv venv
 | Modelo | Descarga | Memoria orientativa | Comando |
 |---|---|---|---|
 | `qwen3.8:27b` (por defecto) | 18 GB | GPU de 24 GB, o 32 GB de RAM o memoria unificada | `ollama pull qwen3.8:27b` |
-| `qwen3:8b` (equipos modestos) | Menor | Menor | `ollama pull qwen3:8b` |
+| `qwen3:14b` (equipos menos recursos) | Menor | Menor | `ollama pull qwen3:14b` |
 
 Para cambiar de modelo: `MODELO=qwen3:8b bash orquestador.sh "..."`. Un modelo pequeño se equivoca más al elegir herramienta y argumentos.
 
