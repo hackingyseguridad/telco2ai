@@ -1,6 +1,6 @@
 <img style="float:left" alt="http://hackingyseguridad.com/" src="https://github.com/hackingyseguridad/telco2ai/blob/main/banner2.png">
 
-## Automatización con Orquestador + MCP + API Ollama y modelo qwen3.8 IA en local (offline)
+## Automatización: Orquestador + MCP + API Ollama y modelo qwen3.8 IA en local (offline)
 
 Demo de un **agente de IA local** para reconocimiento de sistemas y webs a partir de lenguaje natural: el usuario pide, un modelo que corre en [Ollama](https://ollama.com) decide qué herramienta usar y un script en Bash la ejecuta.
 
